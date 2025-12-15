@@ -1,0 +1,30 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: face-detection-pipeline
+
+inputs:
+  detector_files:
+    type: uri_folder
+    path: azureml:face_detector_files@latest
+  eval_images:
+    type: uri_folder
+    path: azureml:face_eval_images@latest
+
+settings:
+  default_compute: azureml:cpu-cluster
+
+jobs:
+  train_job:
+    type: command
+    component: azureml:face_det_train:3
+    inputs:
+      input_model_dir: ${{parent.inputs.detector_files}}
+      conf_thresh: 0.5
+
+  eval_job:
+    type: command
+    component: azureml:face_det_eval:3
+    inputs:
+      images_dir: ${{parent.inputs.eval_images}}
+      model_dir: ${{parent.jobs.train_job.outputs.model_artifact}}
+      max_images: 200

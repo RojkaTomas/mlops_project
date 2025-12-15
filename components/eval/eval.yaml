@@ -1,0 +1,28 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: face_det_eval
+display_name: face_det_eval
+version: 4
+type: command
+
+inputs:
+  images_dir:
+    type: uri_folder
+  model_dir:
+    type: uri_folder
+  max_images:
+    type: integer
+    default: 200
+
+outputs:
+  eval_out:
+    type: uri_folder
+
+code: ../../
+environment: azureml:face-det-env@latest
+
+command: >-
+  python src/eval.py
+  --images_dir ${{inputs.images_dir}}
+  --model_dir ${{inputs.model_dir}}
+  --max_images ${{inputs.max_images}}
+  --eval_out ${{outputs.eval_out}}

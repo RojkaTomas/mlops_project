@@ -1,0 +1,25 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: face_prep
+display_name: face_prep
+version: 2
+type: command
+
+inputs:
+  dataset_root:
+    type: uri_folder
+  test_size:
+    type: number
+    default: 0.2
+
+outputs:
+  prepared_data:
+    type: uri_folder
+
+code: ../../
+environment: azureml:face-recognition-env:1
+
+command: >-
+  python src/prep.py
+  --dataset_root ${{inputs.dataset_root}}
+  --output_dir ${{outputs.prepared_data}}
+  --test_size ${{inputs.test_size}}

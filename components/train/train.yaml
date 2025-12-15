@@ -1,0 +1,26 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: face_det_train
+display_name: face_det_train
+version: 3
+type: command
+
+inputs:
+  input_model_dir:
+    type: uri_folder
+  conf_thresh:
+    type: number
+    default: 0.5
+
+outputs:
+  model_artifact:
+    type: uri_folder
+
+code: ../../
+environment: azureml:face-det-env:3
+
+
+command: >-
+  python src/train.py
+  --input_model_dir ${{inputs.input_model_dir}}
+  --model_artifact_dir ${{outputs.model_artifact}}
+  --conf_thresh ${{inputs.conf_thresh}}

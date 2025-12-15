@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: face-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: face-api
+  template:
+    metadata:
+      labels:
+        app: face-api
+    spec:
+      containers:
+        - name: face-api
+          image: face-det-api:k8s
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000

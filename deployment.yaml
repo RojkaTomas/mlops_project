@@ -1,0 +1,11 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: face-det-endpoint
+
+model: azureml:face-detector:1
+
+environment:
+  image: tomasrojkaacr.azurecr.io/face-det-api:2
+
+instance_type: Standard_DS2_v2
+instance_count: 1
